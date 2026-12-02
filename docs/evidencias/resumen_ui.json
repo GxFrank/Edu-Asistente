@@ -1,0 +1,23 @@
+{
+  "version": "1.2.0",
+  "proyecto": "EduAsistente",
+  "pruebas": {
+    "correctas": 32,
+    "fallidas": 0
+  },
+  "tipos": "sin diagnósticos en app.py y ui.py",
+  "contraste": {
+    "parejas": 17,
+    "minimo_aproximado": 7.32,
+    "alcance": "paleta de texto/fondo opaca, no certificación global"
+  },
+  "revision_independiente": {
+    "disposition": "ship",
+    "alcance": "corrección del campo Tu pregunta; sin regresiones visibles, no certifica zonas no capturadas ni WCAG completo"
+  },
+  "capturas": "docs/evidencias/ui",
+  "skills_instaladas": [
+    "impeccable",
+    "ui-ux-pro-max"
+  ]
+}
