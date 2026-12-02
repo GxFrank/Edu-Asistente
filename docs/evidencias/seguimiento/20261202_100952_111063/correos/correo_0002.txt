@@ -1,0 +1,11 @@
+Para: carlos.condori@ejemplo.edu.pe
+Asunto: Seguimiento académico - Matemática
+
+Hola Carlos Condori,
+
+Tu promedio actual en Matemática es 6.0/20 y tu asistencia es 55%.
+
+Agenda una tutoría.
+
+Saludos,
+EduAsistente

@@ -1,0 +1,125 @@
+{
+  "fuente": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html",
+  "alcance": "Parejas opacas de la paleta. No certifica todos los estados derivados por Streamlit, foco, teclado, gráficos, lector de pantalla ni el conjunto de la aplicación.",
+  "resultados": [
+    {
+      "uso": "textColor sobre backgroundColor",
+      "texto": "#142E29",
+      "fondo": "#F8FAF8",
+      "ratio": 13.783234147984835,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "linkColor sobre backgroundColor",
+      "texto": "#064F46",
+      "fondo": "#F8FAF8",
+      "ratio": 9.040556244532217,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "grayTextColor sobre backgroundColor",
+      "texto": "#344D44",
+      "fondo": "#F8FAF8",
+      "ratio": 8.738844522453713,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "textColor sobre secondaryBackgroundColor",
+      "texto": "#142E29",
+      "fondo": "#EAF1ED",
+      "ratio": 12.600834719335541,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "linkColor sobre secondaryBackgroundColor",
+      "texto": "#064F46",
+      "fondo": "#EAF1ED",
+      "ratio": 8.265009052673072,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "grayTextColor sobre secondaryBackgroundColor",
+      "texto": "#344D44",
+      "fondo": "#EAF1ED",
+      "ratio": 7.989179773276177,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "Botón principal",
+      "texto": "#FFFFFF",
+      "fondo": "#064F46",
+      "ratio": 9.482628835429825,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "Cabecera de tabla",
+      "texto": "#142E29",
+      "fondo": "#DCE8E0",
+      "ratio": 11.470864607311578,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "green",
+      "texto": "#064D36",
+      "fondo": "#E1F3E8",
+      "ratio": 8.568408882367812,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "blue",
+      "texto": "#183F80",
+      "fondo": "#E8EFFB",
+      "ratio": 8.814158172818196,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "orange",
+      "texto": "#713D09",
+      "fondo": "#FFF0CF",
+      "ratio": 7.843427119709164,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "yellow",
+      "texto": "#713D09",
+      "fondo": "#FFF0CF",
+      "ratio": 7.843427119709164,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "red",
+      "texto": "#8F2335",
+      "fondo": "#FCE9ED",
+      "ratio": 7.324950710717168,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "violet",
+      "texto": "#49316D",
+      "fondo": "#F0E9F9",
+      "ratio": 9.122222930393212,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "gray",
+      "texto": "#344D44",
+      "fondo": "#EAF1ED",
+      "ratio": 7.989179773276177,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "Barra lateral / backgroundColor",
+      "texto": "#142E29",
+      "fondo": "#EAF1ED",
+      "ratio": 12.600834719335541,
+      "AAA_texto_normal": true
+    },
+    {
+      "uso": "Barra lateral / secondaryBackgroundColor",
+      "texto": "#142E29",
+      "fondo": "#F8FAF8",
+      "ratio": 13.783234147984835,
+      "AAA_texto_normal": true
+    }
+  ]
+}

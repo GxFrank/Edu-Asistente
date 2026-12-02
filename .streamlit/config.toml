@@ -1,0 +1,72 @@
+[theme]
+base = "light"
+primaryColor = "#064F46"
+backgroundColor = "#F8FAF8"
+secondaryBackgroundColor = "#EAF1ED"
+textColor = "#142E29"
+linkColor = "#064F46"
+linkUnderline = true
+borderColor = "#71857D"
+font = "Manrope, sans-serif"
+headingFont = "Manrope, sans-serif"
+baseFontSize = 16
+baseFontWeight = 450
+headingFontSizes = ["2.5rem", "1.8rem", "1.3rem", "1.1rem", "1rem", "1rem"]
+headingFontWeights = [800, 750, 700, 650, 650, 650]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 750
+baseRadius = "12px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1rem"
+paddingBottom = "2rem"
+codeTextColor = "#142E29"
+codeBackgroundColor = "#EAF1ED"
+dataframeHeaderBackgroundColor = "#DCE8E0"
+dataframeHeaderTextColor = "#142E29"
+dataframeBorderColor = "#71857D"
+greenColor = "#064F46"
+greenTextColor = "#064D36"
+greenBackgroundColor = "#E1F3E8"
+blueColor = "#183F80"
+blueTextColor = "#183F80"
+blueBackgroundColor = "#E8EFFB"
+orangeColor = "#713D09"
+orangeTextColor = "#713D09"
+orangeBackgroundColor = "#FFF0CF"
+yellowColor = "#713D09"
+yellowTextColor = "#713D09"
+yellowBackgroundColor = "#FFF0CF"
+redColor = "#8F2335"
+redTextColor = "#8F2335"
+redBackgroundColor = "#FCE9ED"
+violetTextColor = "#49316D"
+violetBackgroundColor = "#F0E9F9"
+grayTextColor = "#344D44"
+grayBackgroundColor = "#EAF1ED"
+chartCategoricalColors = ["#064F46", "#183F80", "#8F2335", "#713D09", "#49316D"]
+
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/Manrope.ttf"
+weight = "200 800"
+
+[theme.sidebar]
+backgroundColor = "#EAF1ED"
+secondaryBackgroundColor = "#F8FAF8"
+textColor = "#142E29"
+primaryColor = "#064F46"
+linkColor = "#064F46"
+codeTextColor = "#142E29"
+codeBackgroundColor = "#F8FAF8"
+borderColor = "#71857D"
+paddingTop = "1rem"
+headingFontSizes = ["1.6rem", "1.4rem", "1.1rem", "1rem", "1rem", "1rem"]
+
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 5
+enableStaticServing = true

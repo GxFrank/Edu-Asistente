@@ -1,0 +1,22 @@
+{
+  "reporte": "docs\\evidencias\\seguimiento\\20261202_100952_111063\\reporte_20261202_100952.csv",
+  "total": 8,
+  "en_riesgo": 4,
+  "correos_enviados": 0,
+  "correos_guardados": 4,
+  "carpeta": "docs\\evidencias\\seguimiento\\20261202_100952_111063",
+  "errores": [],
+  "fecha": "2026-12-02T10:09:52.150073-05:00",
+  "duracion_bot_segundos": 0.0827,
+  "promedio_general": 11.92,
+  "api_configurada": false,
+  "ultima_lectura": {
+    "temperatura": 26.7,
+    "humedad": 47.1,
+    "co2": 1058.0,
+    "ruido": 61.9
+  },
+  "alertas": [
+    "co2 alta (1058.0)"
+  ]
+}

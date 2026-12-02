@@ -1,0 +1,112 @@
+[
+  {
+    "paso": 1,
+    "status": "ready",
+    "acciones": 8,
+    "titulos": [
+      "Tu siguiente paso, más claro.",
+      "¿Qué quieres aprender hoy?",
+      "Herramientas para acompañar el aprendizaje",
+      "Tu recorrido de esta sesión",
+      "Antes de empezar",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  },
+  {
+    "paso": 2,
+    "status": "ready",
+    "acciones": 15,
+    "titulos": [
+      "Una duda. Un paso adelante.",
+      "Empecemos por lo que te cuesta entender",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  },
+  {
+    "paso": 3,
+    "status": "ready",
+    "acciones": 19,
+    "titulos": [
+      "Una duda. Un paso adelante.",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  },
+  {
+    "paso": 4,
+    "status": "ready",
+    "acciones": 9,
+    "titulos": [
+      "Detecta dónde hace falta apoyo.",
+      "8 estudiantes en esta vista",
+      "Detalle del estudiante",
+      "Promedios de esta vista",
+      "Preparar el seguimiento",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  },
+  {
+    "paso": 5,
+    "status": "ready",
+    "acciones": 9,
+    "titulos": [
+      "Detecta dónde hace falta apoyo.",
+      "4 estudiantes en esta vista",
+      "Detalle del estudiante",
+      "Promedios de esta vista",
+      "Preparar el seguimiento",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  },
+  {
+    "paso": 6,
+    "status": "ready",
+    "acciones": 11,
+    "titulos": [
+      "Detecta dónde hace falta apoyo.",
+      "4 estudiantes en esta vista",
+      "Detalle del estudiante",
+      "Promedios de esta vista",
+      "Preparar el seguimiento",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  },
+  {
+    "paso": 7,
+    "status": "ready",
+    "acciones": 11,
+    "titulos": [
+      "Un aula que también puedes observar.",
+      "La evolución del ambiente",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  },
+  {
+    "paso": 8,
+    "status": "ready",
+    "acciones": 11,
+    "titulos": [
+      "Un aula que también puedes observar.",
+      "La evolución del ambiente",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  },
+  {
+    "paso": 9,
+    "status": "ready",
+    "acciones": 11,
+    "titulos": [
+      "Un aula que también puedes observar.",
+      "La evolución del ambiente",
+      "EduAsistente",
+      "Estado del tutor"
+    ]
+  }
+]

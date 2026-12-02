@@ -1,0 +1,11 @@
+Para: luis.mamani@ejemplo.edu.pe
+Asunto: Seguimiento académico - Matemática
+
+Hola Luis Mamani,
+
+Tu promedio actual en Matemática es 9.0/20 y tu asistencia es 62%.
+
+Agenda una tutoría.
+
+Saludos,
+EduAsistente

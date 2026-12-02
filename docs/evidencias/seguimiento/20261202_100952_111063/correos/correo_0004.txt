@@ -1,0 +1,11 @@
+Para: pedro.vargas@ejemplo.edu.pe
+Asunto: Seguimiento académico - Matemática
+
+Hola Pedro Vargas,
+
+Tu promedio actual en Matemática es 10.0/20 y tu asistencia es 68%.
+
+Agenda una tutoría.
+
+Saludos,
+EduAsistente

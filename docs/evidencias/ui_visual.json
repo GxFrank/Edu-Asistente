@@ -1,0 +1,38 @@
+[
+  {
+    "vista": "Tutor IA",
+    "ancho": 1440,
+    "sin_overflow_pagina": true,
+    "movimiento_reducido": true
+  },
+  {
+    "vista": "Seguimiento",
+    "ancho": 1440,
+    "sin_overflow_pagina": true,
+    "movimiento_reducido": true
+  },
+  {
+    "vista": "Aula inteligente",
+    "ancho": 1440,
+    "sin_overflow_pagina": true,
+    "movimiento_reducido": true
+  },
+  {
+    "vista": "Tutor IA",
+    "ancho": 390,
+    "sin_overflow_pagina": true,
+    "movimiento_reducido": true
+  },
+  {
+    "vista": "Seguimiento",
+    "ancho": 390,
+    "sin_overflow_pagina": true,
+    "movimiento_reducido": true
+  },
+  {
+    "vista": "Aula inteligente",
+    "ancho": 390,
+    "sin_overflow_pagina": true,
+    "movimiento_reducido": true
+  }
+]

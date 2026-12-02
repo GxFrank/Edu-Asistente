@@ -1,0 +1,11 @@
+Para: jorge.salas@ejemplo.edu.pe
+Asunto: Seguimiento académico - Matemática
+
+Hola Jorge Salas,
+
+Tu promedio actual en Matemática es 10.3/20 y tu asistencia es 74%.
+
+Agenda una tutoría.
+
+Saludos,
+EduAsistente

@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T15:49:57.315093+00:00",
+  "title": "Design System: EduAsistente",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Verde profundo",
+        "tonalRamp": [
+          "oklch(15% 0.02 170)",
+          "oklch(25% 0.04 170)",
+          "oklch(35% 0.06 170)",
+          "oklch(45% 0.08 170)",
+          "oklch(58% 0.09 170)",
+          "oklch(72% 0.07 170)",
+          "oklch(85% 0.04 170)",
+          "oklch(95% 0.015 170)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Lienzo claro",
+        "tonalRamp": [
+          "oklch(15% 0.005 150)",
+          "oklch(25% 0.008 150)",
+          "oklch(35% 0.01 150)",
+          "oklch(45% 0.012 150)",
+          "oklch(58% 0.012 150)",
+          "oklch(72% 0.01 150)",
+          "oklch(85% 0.008 150)",
+          "oklch(95% 0.004 150)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "surface",
+        "tonalRamp": [
+          "oklch(15% 0.01 146)",
+          "oklch(25% 0.02 146)",
+          "oklch(35% 0.03 146)",
+          "oklch(45% 0.04 146)",
+          "oklch(58% 0.045 146)",
+          "oklch(72% 0.035 146)",
+          "oklch(85% 0.02 146)",
+          "oklch(95% 0.008 146)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink",
+        "tonalRamp": [
+          "oklch(15% 0.01 168)",
+          "oklch(25% 0.02 168)",
+          "oklch(35% 0.03 168)",
+          "oklch(45% 0.04 168)",
+          "oklch(58% 0.045 168)",
+          "oklch(72% 0.035 168)",
+          "oklch(85% 0.02 168)",
+          "oklch(95% 0.008 168)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "border",
+        "tonalRamp": [
+          "oklch(15% 0.01 156)",
+          "oklch(25% 0.02 156)",
+          "oklch(35% 0.03 156)",
+          "oklch(45% 0.04 156)",
+          "oklch(58% 0.045 156)",
+          "oklch(72% 0.035 156)",
+          "oklch(85% 0.02 156)",
+          "oklch(95% 0.008 156)"
+        ]
+      },
+      "on-primary": {
+        "role": "neutral",
+        "displayName": "on-primary",
+        "tonalRamp": [
+          "oklch(15% 0.01 0)",
+          "oklch(25% 0.02 0)",
+          "oklch(35% 0.03 0)",
+          "oklch(45% 0.04 0)",
+          "oklch(58% 0.045 0)",
+          "oklch(72% 0.035 0)",
+          "oklch(85% 0.02 0)",
+          "oklch(95% 0.008 0)"
+        ]
+      },
+      "table-header": {
+        "role": "neutral",
+        "displayName": "table-header",
+        "tonalRamp": [
+          "oklch(15% 0.01 140)",
+          "oklch(25% 0.02 140)",
+          "oklch(35% 0.03 140)",
+          "oklch(45% 0.04 140)",
+          "oklch(58% 0.045 140)",
+          "oklch(72% 0.035 140)",
+          "oklch(85% 0.02 140)",
+          "oklch(95% 0.008 140)"
+        ]
+      },
+      "success-ink": {
+        "role": "secondary",
+        "displayName": "success-ink",
+        "tonalRamp": [
+          "oklch(15% 0.01 161)",
+          "oklch(25% 0.02 161)",
+          "oklch(35% 0.03 161)",
+          "oklch(45% 0.04 161)",
+          "oklch(58% 0.045 161)",
+          "oklch(72% 0.035 161)",
+          "oklch(85% 0.02 161)",
+          "oklch(95% 0.008 161)"
+        ]
+      },
+      "success-surface": {
+        "role": "secondary",
+        "displayName": "success-surface",
+        "tonalRamp": [
+          "oklch(15% 0.01 143)",
+          "oklch(25% 0.02 143)",
+          "oklch(35% 0.03 143)",
+          "oklch(45% 0.04 143)",
+          "oklch(58% 0.045 143)",
+          "oklch(72% 0.035 143)",
+          "oklch(85% 0.02 143)",
+          "oklch(95% 0.008 143)"
+        ]
+      },
+      "info-ink": {
+        "role": "secondary",
+        "displayName": "info-ink",
+        "tonalRamp": [
+          "oklch(15% 0.01 218)",
+          "oklch(25% 0.02 218)",
+          "oklch(35% 0.03 218)",
+          "oklch(45% 0.04 218)",
+          "oklch(58% 0.045 218)",
+          "oklch(72% 0.035 218)",
+          "oklch(85% 0.02 218)",
+          "oklch(95% 0.008 218)"
+        ]
+      },
+      "info-surface": {
+        "role": "secondary",
+        "displayName": "info-surface",
+        "tonalRamp": [
+          "oklch(15% 0.01 218)",
+          "oklch(25% 0.02 218)",
+          "oklch(35% 0.03 218)",
+          "oklch(45% 0.04 218)",
+          "oklch(58% 0.045 218)",
+          "oklch(72% 0.035 218)",
+          "oklch(85% 0.02 218)",
+          "oklch(95% 0.008 218)"
+        ]
+      },
+      "warning-ink": {
+        "role": "secondary",
+        "displayName": "warning-ink",
+        "tonalRamp": [
+          "oklch(15% 0.01 30)",
+          "oklch(25% 0.02 30)",
+          "oklch(35% 0.03 30)",
+          "oklch(45% 0.04 30)",
+          "oklch(58% 0.045 30)",
+          "oklch(72% 0.035 30)",
+          "oklch(85% 0.02 30)",
+          "oklch(95% 0.008 30)"
+        ]
+      },
+      "warning-surface": {
+        "role": "secondary",
+        "displayName": "warning-surface",
+        "tonalRamp": [
+          "oklch(15% 0.01 41)",
+          "oklch(25% 0.02 41)",
+          "oklch(35% 0.03 41)",
+          "oklch(45% 0.04 41)",
+          "oklch(58% 0.045 41)",
+          "oklch(72% 0.035 41)",
+          "oklch(85% 0.02 41)",
+          "oklch(95% 0.008 41)"
+        ]
+      },
+      "error-ink": {
+        "role": "secondary",
+        "displayName": "error-ink",
+        "tonalRamp": [
+          "oklch(15% 0.01 350)",
+          "oklch(25% 0.02 350)",
+          "oklch(35% 0.03 350)",
+          "oklch(45% 0.04 350)",
+          "oklch(58% 0.045 350)",
+          "oklch(72% 0.035 350)",
+          "oklch(85% 0.02 350)",
+          "oklch(95% 0.008 350)"
+        ]
+      },
+      "error-surface": {
+        "role": "secondary",
+        "displayName": "error-surface",
+        "tonalRamp": [
+          "oklch(15% 0.01 347)",
+          "oklch(25% 0.02 347)",
+          "oklch(35% 0.03 347)",
+          "oklch(45% 0.04 347)",
+          "oklch(58% 0.045 347)",
+          "oklch(72% 0.035 347)",
+          "oklch(85% 0.02 347)",
+          "oklch(95% 0.008 347)"
+        ]
+      },
+      "violet-ink": {
+        "role": "secondary",
+        "displayName": "violet-ink",
+        "tonalRamp": [
+          "oklch(15% 0.01 264)",
+          "oklch(25% 0.02 264)",
+          "oklch(35% 0.03 264)",
+          "oklch(45% 0.04 264)",
+          "oklch(58% 0.045 264)",
+          "oklch(72% 0.035 264)",
+          "oklch(85% 0.02 264)",
+          "oklch(95% 0.008 264)"
+        ]
+      },
+      "violet-surface": {
+        "role": "secondary",
+        "displayName": "violet-surface",
+        "tonalRamp": [
+          "oklch(15% 0.01 266)",
+          "oklch(25% 0.02 266)",
+          "oklch(35% 0.03 266)",
+          "oklch(45% 0.04 266)",
+          "oklch(58% 0.045 266)",
+          "oklch(72% 0.035 266)",
+          "oklch(85% 0.02 266)",
+          "oklch(95% 0.008 266)"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "muted-ink",
+        "tonalRamp": [
+          "oklch(15% 0.01 158)",
+          "oklch(25% 0.02 158)",
+          "oklch(35% 0.03 158)",
+          "oklch(45% 0.04 158)",
+          "oklch(58% 0.045 158)",
+          "oklch(72% 0.035 158)",
+          "oklch(85% 0.02 158)",
+          "oklch(95% 0.008 158)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Título de página",
+        "purpose": "Entrada principal de cada espacio."
+      },
+      "body": {
+        "displayName": "Texto base",
+        "purpose": "Lectura y controles nativos."
+      },
+      "metric": {
+        "displayName": "Valor de indicador",
+        "purpose": "Resumen académico o ambiental."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [],
+    "extractionNotes": {
+      "sources": [
+        ".streamlit/config.toml",
+        "src/eduasistente/ui.py",
+        "src/eduasistente/app.py",
+        "docs/evidencias/contraste_ui.json"
+      ],
+      "detectorLimitation": "El detector genérico no analiza profundamente Python/TOML; extracción manual desde estas fuentes.",
+      "tonalRamps": "Rampas OKLCH sintetizadas solo para previsualización del panel; no son colores implementados ni parejas auditadas.",
+      "snippets": "Representaciones HTML autónomas; sin lógica Streamlit ni promesa de reproducción píxel exacta. Manrope usa fallback si el host no carga la fuente local. Foco nativo de navegador, sin tokens de hover inventados.",
+      "notValidated": [
+        "Estados derivados de los controles de Streamlit",
+        "Certificación WCAG global",
+        "OpenAI real",
+        "GitHub Actions externos",
+        "Visor WebXR"
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Acción principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Muestra visual del botón principal; la acción pertenece a Streamlit.",
+      "html": "<button class=\"ds-primary\">Enviar pregunta</button>",
+      "css": ".ds-primary{font-family:Manrope,sans-serif;font-size:16px;font-weight:450;border-radius:8px;background:#064F46;color:#FFFFFF;border:1px solid #064F46}.ds-primary:focus-visible{outline:auto}"
+    },
+    {
+      "name": "Acción secundaria",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Botón nativo secundario; medidas internas y estados no son tokens propios.",
+      "html": "<button class=\"ds-secondary\">Recuperar conversación anterior</button>",
+      "css": ".ds-secondary{font-family:Manrope,sans-serif;font-size:16px;font-weight:450;border-radius:8px;color:#142E29;background:#F8FAF8;border:1px solid #71857D}.ds-secondary:focus-visible{outline:auto}"
+    },
+    {
+      "name": "Campo con etiqueta",
+      "kind": "input",
+      "description": "Representación semántica de una entrada nativa con etiqueta visible; el tutor presenta los ejemplos fuera del campo y no define placeholder autoral. Los estados derivados requieren auditoría propia.",
+      "html": "<label class=\"ds-field\">Tu meta para esta sesión <input class=\"ds-input\" value=\"Entender y practicar fracciones\"></label>",
+      "css": ".ds-field{font-family:Manrope,sans-serif;font-size:16px;font-weight:450;color:#142E29}.ds-input{font-family:Manrope,sans-serif;font-size:16px;font-weight:450;color:#142E29;background:#EAF1ED;border:1px solid #71857D;border-radius:12px;max-width:100%}.ds-input:focus-visible{outline:auto}"
+    },
+    {
+      "name": "Espacios de trabajo",
+      "kind": "nav",
+      "description": "Representación visual del control segmentado; la navegación real usa session_state y permite envolver opciones.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Espacios de trabajo\"><button aria-current=\"page\">Inicio</button><button>Tutor IA</button><button>Seguimiento</button><button>Aula inteligente</button></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap}.ds-nav button{font-family:Manrope,sans-serif;font-size:16px;font-weight:450;border-radius:8px;color:#142E29;background:#F8FAF8;border:1px solid #71857D}.ds-nav button:focus-visible{outline:auto}"
+    },
+    {
+      "name": "Agrupación con borde",
+      "kind": "card",
+      "description": "Representación de contenedor nativo; sin sombra o padding propios.",
+      "html": "<section class=\"ds-container\"><h3>Tu recorrido de esta sesión</h3><p>0 de 3 actividades realizadas</p><progress max=\"3\" value=\"0\">0 de 3</progress></section>",
+      "css": ".ds-container{font-family:Manrope,sans-serif;font-size:16px;font-weight:450;color:#142E29;background:#F8FAF8;border:1px solid #71857D;border-radius:12px}"
+    },
+    {
+      "name": "Aviso explícito",
+      "kind": "custom",
+      "refersTo": "alert-warning",
+      "description": "Estado acompañado de texto; no depende exclusivamente del color.",
+      "html": "<aside class=\"ds-warning\" role=\"status\">Modo local: práctica de fracciones disponible.</aside>",
+      "css": ".ds-warning{font-family:Manrope,sans-serif;font-size:16px;font-weight:450;color:#713D09;background:#FFF0CF;border-radius:12px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Un espacio de aprendizaje claro",
+    "overview": "El sistema usa un verde profundo, superficies claras y tipografía Manrope para acompañar sesiones de lectura y trabajo educativo. La construcción es directa en código sobre Streamlit 1.68, en modo Operate y sin composición visual externa.\n\nLa jerarquía depende de títulos, controles nativos y agrupaciones con borde. La interfaz en español comunica qué está ocurriendo, qué se guarda durante la sesión y qué datos son simulados. La metáfora descriptiva resume la dirección implementada; no constituye una nueva identidad elegida fuera de PRODUCT.md y docs/06_direccion_ui_ux.md.",
+    "keyCharacteristics": [
+      "Verde profundo para la acción principal y los enlaces subrayados.",
+      "Controles nativos y agrupaciones claras para tareas de trabajo.",
+      "Estados con texto; datos y alcance de simulación explícitos."
+    ],
+    "rules": [
+      {
+        "name": "The Contraste Comprobado Rule",
+        "body": "Usar las parejas de texto y fondo medidas; volver a medir cada nueva combinación. La medición de paleta no certifica toda la aplicación.",
+        "section": "colors"
+      },
+      {
+        "name": "The Una Familia Rule",
+        "body": "Mantener Manrope autoalojada en texto y encabezados; conservar la licencia distribuida.",
+        "section": "typography"
+      },
+      {
+        "name": "The Estado Explicado Rule",
+        "body": "Acompañar el significado del color con texto y, cuando exista, un icono nativo.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do mantener controles Streamlit con etiquetas visibles y navegación de teclado nativa.",
+      "Do conservar unidades, origen de datos y alternativas textuales de gráficos.",
+      "Do vincular el recorrido de sesión únicamente a acciones realizadas.",
+      "Do conservar Manrope y su archivo de licencia local."
+    ],
+    "donts": [
+      "Don't declarar certificación WCAG global a partir de las 17 parejas medidas.",
+      "Don't forzar un color de texto sobre todos los descendientes de la barra lateral.",
+      "Don't presentar los sensores simulados o los borradores como mediciones oficiales o correos enviados.",
+      "Don't convertir valores internos no auditados de Streamlit en tokens del proyecto."
+    ]
+  }
+}

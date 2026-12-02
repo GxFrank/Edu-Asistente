@@ -1,0 +1,9 @@
+﻿id,nombre,curso,correo,nota1,nota2,nota3,asistencia,promedio,riesgo,estado
+1,Ana Quispe,Matemática,ana.quispe@ejemplo.edu.pe,16,17,15,95,16.0,False,Normal
+2,Luis Mamani,Matemática,luis.mamani@ejemplo.edu.pe,8,10,9,62,9.0,True,En riesgo
+3,Rosa Huamán,Matemática,rosa.huaman@ejemplo.edu.pe,12,11,13,88,12.0,False,Normal
+4,Carlos Condori,Matemática,carlos.condori@ejemplo.edu.pe,5,7,6,55,6.0,True,En riesgo
+5,María Flores,Matemática,maria.flores@ejemplo.edu.pe,18,19,17,98,18.0,False,Normal
+6,Jorge Salas,Matemática,jorge.salas@ejemplo.edu.pe,10,12,9,74,10.33,True,En riesgo
+7,Lucía Ramos,Matemática,lucia.ramos@ejemplo.edu.pe,14,13,15,81,14.0,False,Normal
+8,Pedro Vargas,Matemática,pedro.vargas@ejemplo.edu.pe,11,9,10,68,10.0,True,En riesgo

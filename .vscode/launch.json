@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "EduAsistente (Streamlit)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "src/eduasistente/app.py"],
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "Bot de seguimiento",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "eduasistente.automatizacion",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

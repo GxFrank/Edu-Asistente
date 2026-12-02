@@ -1,0 +1,2 @@
+Imagen: eduasistente:revision | Estado: running | Salud: healthy
+GET /_stcore/health: ok
