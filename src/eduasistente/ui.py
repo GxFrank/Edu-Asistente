@@ -53,7 +53,7 @@ def acceso():
         st.markdown(":material/auto_stories: **Comprende a tu ritmo**\n\nExplicaciones, pistas y práctica para avanzar paso a paso.")
         st.markdown(":material/analytics: **Encuentra dónde apoyar**\n\nNotas y asistencia convertidas en un seguimiento claro.")
         st.markdown(":material/sensors: **Explora un aula conectada**\n\nLecturas simuladas, alertas y una vista en 3D.")
-        st.markdown("Puedes empezar sin una clave de OpenAI con la lección local de fracciones.")
+        st.markdown("Empieza con una explicación, practica y comprueba lo aprendido.")
     with derecha:
         with st.container(border=True):
             st.header("Tu espacio de aprendizaje")
@@ -101,16 +101,18 @@ def barra_lateral():
             st.text(st.session_state.usuario["correo"])
         st.subheader("Estado del tutor")
         if ia.hay_api():
-            st.info("Clave configurada. Comprueba la conexión antes de usar el modelo.", icon=":material/cloud:")
+            if st.button("Comprobar conexión", key="comprobar_api", width="stretch",
+                         help="Envía una consulta breve al tutor y consume cuota del servicio."):
+                with st.spinner("Comprobando conexión con el tutor…"):
+                    st.session_state.conexion_tutor = ia.comprobar_conexion()
+            conexion = st.session_state.get("conexion_tutor")
+            if conexion is None:
+                st.info("Tutor preparado. Comprueba la conexión para confirmar su disponibilidad.", icon=":material/cloud:")
+            else:
+                ok, detalle = conexion
+                (st.success if ok else st.warning)(detalle)
         else:
             st.warning("Modo local: práctica de fracciones disponible.", icon=":material/offline_bolt:")
-        with st.expander("Conectar OpenAI", icon=":material/settings:"):
-            st.markdown("Copia `.env.example` como `.env`, completa `OPENAI_API_KEY` y reinicia la aplicación.")
-            st.markdown("La comprobación envía una consulta breve al modelo y consume API.")
-            if st.button("Comprobar conexión", key="comprobar_api", width="stretch"):
-                with st.spinner("Comprobando acceso al modelo…"):
-                    ok, detalle = ia.comprobar_conexion()
-                (st.success if ok else st.error)(detalle)
         with st.expander("Guía de uso", icon=":material/help:"):
             st.markdown("**Tutor IA:** elige tema y modo; escribe una pregunta o usa una acción rápida.\n\n"
                         "**Seguimiento:** carga un CSV, filtra estudiantes y genera borradores.\n\n"
@@ -153,7 +155,7 @@ def inicio():
                 st.markdown(f"{icono} {texto}")
             st.markdown("El recorrido registra acciones reales en esta sesión; se reinicia al cerrar sesión.")
         st.subheader("Antes de empezar")
-        st.markdown("Sin OpenAI puedes probar una lección y un quiz de fracciones. El CSV incluye ocho estudiantes ficticios y el aula usa sensores simulados.")
+        st.markdown("Sin una API puedes probar una lección y un quiz de fracciones. El CSV incluye ocho estudiantes ficticios y el aula usa sensores simulados.")
 
 
 def accion_rapida(modo, pregunta):
@@ -179,7 +181,7 @@ def guardar_respuesta(mensaje):
 
 def practica():
     with st.expander("Practicar fracciones y comprobar mis respuestas", icon=":material/quiz:"):
-        st.markdown("Práctica local · Tres preguntas con corrección inmediata. No utiliza OpenAI.")
+        st.markdown("Práctica local · Tres preguntas con corrección inmediata. No utiliza API.")
         with st.form("practica_fracciones"):
             respuestas = [st.radio(pregunta, opciones, index=None, key=f"practica_{i}") for i, (pregunta, opciones, _, _) in enumerate(PREGUNTAS)]
             corregir = st.form_submit_button("Comprobar respuestas", type="primary")
@@ -211,7 +213,7 @@ def tutor():
                          "Quiz": "Preguntas para comprobar lo aprendido y revisar tus respuestas."}
         st.markdown(descripciones[modo])
     if not ia.hay_api():
-        st.info("Estás en modo local. Prueba fracciones para ver una lección y un quiz completos; otros temas necesitan OpenAI para respuestas personalizadas.", icon=":material/info:")
+        st.info("Estás en modo local. Prueba fracciones para ver una lección y un quiz completos; otros temas necesitan una API de IA para respuestas personalizadas.", icon=":material/info:")
     with st.container(horizontal=True):
         st.button("Explica con ejemplos", icon=":material/auto_stories:", key="ejemplos", on_click=accion_rapida,
                   args=("Explicar", "Explícame este tema con ejemplos de la vida cotidiana."))
@@ -354,7 +356,7 @@ def seguimiento():
             alt=f"Promedios de {len(filtrado)} estudiantes; la línea en 11/20 indica la nota mínima. El riesgo también depende de la asistencia.")
     st.subheader("Preparar el seguimiento")
     st.markdown(f"El reporte incluirá los **{len(filtrado)} estudiantes de esta vista**. Se crearán **{int(filtrado.riesgo.sum())} borradores** para los casos en riesgo. No se enviarán correos.")
-    usar_ia = st.toggle("Personalizar los borradores con OpenAI (consume API)", value=False, disabled=not ia.hay_api(), key="bot_usa_ia")
+    usar_ia = st.toggle(f"Personalizar los borradores con {ia.nombre_proveedor()} (consume API)", value=False, disabled=not ia.hay_api(), key="bot_usa_ia")
     columnas = ["id", "nombre", "curso", "correo", "nota1", "nota2", "nota3", "asistencia"]
     datos_reporte = filtrado[columnas].to_csv(index=False).encode("utf-8")
     firma = hashlib.sha256(datos_reporte + str(usar_ia).encode()).hexdigest()

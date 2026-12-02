@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1"><title>Paleta educativa · EduAsistente</title>
+    <style>
+    @font-face {font-family:Manrope;src:url('../src/eduasistente/static/Manrope.ttf');font-weight:200 800}
+    :root {color-scheme:light;--bg:#F8FAF8;--text:#142E29;--primary:#064F46;--border:#71857D;--surface:#EAF1ED}
+    * {box-sizing:border-box} body {margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Manrope,sans-serif}
+    main {max-width:1100px;margin:auto;padding:clamp(20px,5vw,64px)} h1 {font-size:clamp(2rem,5vw,2.5rem);line-height:1.15;letter-spacing:-.03em;margin:0 0 24px}
+    h2 {margin:40px 0 20px;font-size:1.8rem} p {max-width:70ch} .grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+    .sample {background:var(--fill);color:var(--ink);min-height:132px;padding:24px;border-radius:12px;display:flex;flex-direction:column;justify-content:center}
+    .sample strong {font-size:1.3rem} .sample span {font-variant-numeric:tabular-nums} article p {margin:12px 0 4px}
+    small {color:#344D44} table {width:100%;border-collapse:collapse} th,td {text-align:left;padding:14px 10px;border-bottom:1px solid var(--border)}
+    .chip {display:inline-block;width:22px;height:22px;border:1px solid var(--border);border-radius:8px;vertical-align:middle;margin-right:8px}
+    code {font-size:1rem} .table-wrap {overflow-x:auto} a {color:var(--primary);text-underline-offset:3px}
+    a:focus-visible {outline:3px solid var(--primary);outline-offset:4px} ::selection {background:var(--primary);color:white}
+    footer {margin-top:40px;padding-top:24px;border-top:1px solid var(--border)}
+    </style></head><body><main>
+    <h1>Colores para aprender con claridad.</h1>
+    <p>Paleta de EduAsistente. Verde profundo para guiar la acción, fondos claros para leer y colores semánticos para explicar cada estado.</p>
+    <h2>Acciones y estados</h2><div class="grid"><article style="--fill:#064F46;--ink:#FFFFFF"><div class="sample"><strong>Acción principal</strong><span>#064F46 / #FFFFFF</span></div><p>Entrar, enviar preguntas y generar reportes.</p><small>Contraste de texto: 9.48:1</small></article><article style="--fill:#E8EFFB;--ink:#183F80"><div class="sample"><strong>Información</strong><span>#E8EFFB / #183F80</span></div><p>Ayuda, contexto y mensajes informativos.</p><small>Contraste de texto: 8.81:1</small></article><article style="--fill:#E1F3E8;--ink:#064D36"><div class="sample"><strong>Confirmación</strong><span>#E1F3E8 / #064D36</span></div><p>Metas guardadas y operaciones completadas.</p><small>Contraste de texto: 8.57:1</small></article><article style="--fill:#FFF0CF;--ink:#713D09"><div class="sample"><strong>Atención</strong><span>#FFF0CF / #713D09</span></div><p>Casos que necesitan seguimiento o revisión.</p><small>Contraste de texto: 7.84:1</small></article><article style="--fill:#FCE9ED;--ink:#8F2335"><div class="sample"><strong>Error</strong><span>#FCE9ED / #8F2335</span></div><p>Errores de validación con instrucciones para corregirlos.</p><small>Contraste de texto: 7.32:1</small></article><article style="--fill:#F0E9F9;--ink:#49316D"><div class="sample"><strong>Datos complementarios</strong><span>#F0E9F9 / #49316D</span></div><p>Categorías adicionales en visualizaciones.</p><small>Contraste de texto: 9.12:1</small></article></div>
+    <h2>Superficies y lectura</h2><div class="table-wrap"><table><caption>Colores base y su uso en la interfaz</caption>
+    <thead><tr><th scope="col">Rol</th><th scope="col">Color</th><th scope="col">Uso</th></tr></thead><tbody><tr><th scope="row">Fondo</th><td><span class="chip" style="background:#F8FAF8"></span><code>#F8FAF8</code></td><td>Lectura y trabajo prolongado.</td></tr><tr><th scope="row">Superficie</th><td><span class="chip" style="background:#EAF1ED"></span><code>#EAF1ED</code></td><td>Barra lateral y controles.</td></tr><tr><th scope="row">Texto</th><td><span class="chip" style="background:#142E29"></span><code>#142E29</code></td><td>Contenido y títulos.</td></tr><tr><th scope="row">Texto secundario</th><td><span class="chip" style="background:#344D44"></span><code>#344D44</code></td><td>Ayuda y explicaciones.</td></tr><tr><th scope="row">Borde</th><td><span class="chip" style="background:#71857D"></span><code>#71857D</code></td><td>Límites de controles y separadores.</td></tr><tr><th scope="row">Cabecera de tabla</th><td><span class="chip" style="background:#DCE8E0"></span><code>#DCE8E0</code></td><td>Identificación de columnas.</td></tr></tbody></table></div>
+    <h2>Criterios de uso</h2><ul><li>Reservar el verde intenso para la acción principal y los enlaces subrayados.</li>
+    <li>Acompañar cada estado con texto e iconos: el color no debe ser la única señal.</li>
+    <li>Usar Manrope de 16 px como base y jerarquía de títulos consistente.</li>
+    <li>Conservar etiquetas visibles, foco de teclado y mensajes de recuperación.</li></ul>
+    <footer>Generada desde <code>.streamlit/config.toml</code>. Las parejas mostradas superan 7:1.
+    La medición de colores opacos no certifica toda la aplicación ni los estados derivados de Streamlit.
+    <p><a href="evidencias/contraste_ui.json">Consultar las mediciones</a></p></footer>
+    </main></body></html>

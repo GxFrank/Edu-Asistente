@@ -53,7 +53,7 @@ def test_api_fallida_ofrece_demo(monkeypatch):
         raise TimeoutError()
     monkeypatch.setattr(ia, "_llamar_openai", fallo)
     texto = ia.responder("Quiz", "fracciones", "quiz")
-    assert "TimeoutError" in texto and "3/4" in texto
+    assert "tardó demasiado" in texto and "3/4" in texto
     assert ia.comprobar_conexion()[0] is False
 
 

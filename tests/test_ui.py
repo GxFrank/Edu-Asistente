@@ -98,3 +98,22 @@ def test_escenario_iot_preserva_historial_y_separa_unidades(app):
 def test_filtro_nombre_no_interpreta_regex():
     df=auto.calcular_resumen(auto.cargar_estudiantes(ui.CSV))
     assert ui.filtrar_estudiantes(df,'Todos','[','Todos los cursos').empty
+
+
+def test_estado_tutor_sin_instrucciones_tecnicas(app, monkeypatch):
+    monkeypatch.setenv('GEMINI_API_KEY', 'ficticia')
+    llamadas = []
+    def comprobar():
+        llamadas.append(True)
+        return False, 'No se pudo conectar con el tutor. Puedes usar la práctica local.'
+    monkeypatch.setattr(ui.ia, 'comprobar_conexion', comprobar)
+    app.run(timeout=30)
+    assert not app.exception
+    app.button(key='comprobar_api').click().run(timeout=30)
+    assert app.session_state['conexion_tutor'][0] is False
+    abrir(app, 'Tutor IA')
+    assert len(llamadas) == 1
+    assert any('práctica local' in w.value for w in app.sidebar.warning)
+    assert not any(e.label == 'Conectar tutor IA' for e in app.expander)
+    visibles = '\n'.join(m.value for m in app.markdown)
+    assert not any(interno in visibles for interno in ('AI_PROVIDER', 'API_KEY', '.env', 'PowerShell'))

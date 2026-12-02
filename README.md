@@ -12,19 +12,18 @@ También puedes ejecutar en PowerShell desde esta carpeta:
 ```
 Si PowerShell bloquea scripts, usa INICIAR.bat. Espera el mensaje `Local URL` y abre esa dirección; si 8501 está ocupado, Streamlit puede elegir otro puerto.
 
-## OpenAI
+## Google AI Studio / Gemini
 La app abre sin clave y ofrece una lección local de fracciones, quiz y pistas generales. El modo demo no equivale a IA generativa.
 
 1. Copia `.env.example` como `.env`.
-2. Completa `OPENAI_API_KEY` con tu clave y deja `OPENAI_MODEL=gpt-4o-mini` o un modelo compatible con Chat Completions.
-3. Reinicia Streamlit. En la barra lateral abre “Configurar y comprobar OpenAI” y pulsa “Comprobar conexión”. La presencia de una clave solo muestra “Clave OpenAI configurada”; el botón verifica una respuesta real y consume API.
+2. Configura `AI_PROVIDER=gemini`, completa `GEMINI_API_KEY` y usa `GEMINI_MODEL=gemini-3.1-flash-lite` o un modelo compatible disponible en tu proyecto.
+3. Reinicia Streamlit. En la barra lateral pulsa **Comprobar conexión** en el estado del tutor. Esta consulta consume API; la presencia de una clave no demuestra que funcione.
 
-Alternativa temporal:
-```powershell
-$env:OPENAI_API_KEY="tu_clave"
-.\iniciar.ps1
-```
-El programa carga `.env` automáticamente y respeta las variables ya definidas en PowerShell. No incluye ninguna clave. Errores de clave, cuota, modelo o red muestran diagnóstico y una alternativa local. Las llamadas tienen timeout de 20 segundos, sin reintentos automáticos.
+El tutor y los borradores personalizados usan el mismo proveedor. La integración utiliza el [endpoint de compatibilidad oficial de Google](https://ai.google.dev/gemini-api/docs/openai) mediante la biblioteca `openai` ya instalada. Las peticiones de Gemini se envían a Google. No se añade otra dependencia.
+
+Para usar OpenAI, configura `AI_PROVIDER=openai`, `OPENAI_API_KEY` y `OPENAI_MODEL=gpt-4o-mini` o un modelo compatible con Chat Completions. Si omites `AI_PROVIDER`, se prioriza Gemini cuando existe su clave; en caso contrario se usa OpenAI. Elegir un proveedor sin su clave mantiene el modo local, sin cambiar de proveedor automáticamente.
+
+El programa carga `.env` automáticamente y respeta las variables ya definidas en PowerShell. `.env` se excluye de Git, Docker y el paquete de entrega. No incluyas claves en capturas ni archivos compartidos. Las llamadas tienen timeout de 20 segundos, sin reintentos automáticos. Los errores muestran un diagnóstico sin exponer la clave y ofrecen una alternativa local. Las pruebas aíslan las credenciales y no llaman a servicios reales.
 
 ## Uso
 - Crea una cuenta local e inicia sesión. Las contraseñas usan PBKDF2 y sal aleatoria; el prototipo no implementa recuperación de contraseña, roles ni acceso multiinstitucional.

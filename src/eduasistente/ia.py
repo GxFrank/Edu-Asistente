@@ -1,8 +1,4 @@
-"""Módulo de IA generativa y prompt engineering (API de OpenAI).
-
-Si no hay OPENAI_API_KEY, funciona en "modo demo" con respuestas locales
-para que el prototipo nunca falle durante la sustentación.
-"""
+"""Tutor con Gemini u OpenAI y respuestas locales cuando no hay API disponible."""
 from __future__ import annotations
 
 import os
@@ -50,8 +46,72 @@ def construir_mensajes(modo: str, tema: str, pregunta: str, nivel: str, historia
     return mensajes
 
 
+def proveedor_actual() -> str:
+    proveedor = os.getenv("AI_PROVIDER", "").strip().lower()
+    if proveedor in ("gemini", "openai"):
+        return proveedor
+    if proveedor:
+        raise ValueError("AI_PROVIDER debe ser gemini u openai")
+    return "gemini" if os.getenv("GEMINI_API_KEY", "").strip() else "openai"
+
+
+def nombre_proveedor() -> str:
+    return "Google Gemini" if proveedor_actual() == "gemini" else "OpenAI"
+
+
 def hay_api() -> bool:
-    return bool(os.getenv("OPENAI_API_KEY", "").strip())
+    variable = "GEMINI_API_KEY" if proveedor_actual() == "gemini" else "OPENAI_API_KEY"
+    return bool(os.getenv(variable, "").strip())
+
+
+def _llamar_modelo(mensajes, temperatura: float = 0.3) -> str:
+    if proveedor_actual() == "openai":
+        return _llamar_openai(mensajes, temperatura)
+    from openai import OpenAI
+
+    # Compatibilidad oficial de Google; la clave solo se envía a este endpoint.
+    with OpenAI(api_key=os.getenv("GEMINI_API_KEY", "").strip(),
+                base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+                timeout=20.0, max_retries=0) as cliente:
+        resp = cliente.chat.completions.create(
+            model=os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.1-flash-lite",
+            messages=mensajes,
+            reasoning_effort="minimal",
+            max_tokens=2048,
+        )
+    texto = (resp.choices[0].message.content or "").strip()
+    if not texto:
+        raise ValueError("Respuesta vacía del proveedor")
+    return texto
+
+
+def _diagnostico_error(exc: Exception) -> str:
+    """Diagnóstico útil sin imprimir cuerpo de respuesta, cabeceras ni credenciales."""
+    codigo = getattr(exc, "status_code", None)
+    causa = exc
+    visitadas = set()
+    while causa is not None and id(causa) not in visitadas:
+        visitadas.add(id(causa))
+        if (getattr(causa, "winerror", None) == 10013
+                or getattr(causa, "errno", None) == 10013
+                or "[WinError 10013]" in str(causa)):
+            return "El equipo bloqueó la conexión a internet del tutor. Solicita al administrador que revise el acceso de la aplicación. Puedes continuar con la práctica local."
+        causa = causa.__cause__ or causa.__context__
+    if codigo in (401, 403):
+        return "El servicio rechazó el acceso del tutor. Comunícate con el administrador; la práctica local sigue disponible."
+    if codigo == 400:
+        return "El servicio no pudo aceptar la consulta. Comunícate con el administrador; puedes continuar con la práctica local."
+    if codigo == 429:
+        return "Cuota de consultas agotada o límite temporal alcanzado. Inténtalo más tarde o continúa con la práctica local."
+    if codigo == 404:
+        return "El modelo del tutor no está disponible. Comunícate con el administrador o continúa con la práctica local."
+    if codigo == 503:
+        return "Google Gemini está temporalmente ocupado. Espera un momento e inténtalo de nuevo; la práctica local sigue disponible."
+    if codigo is not None and codigo >= 500:
+        return "Google Gemini presenta un problema temporal. Inténtalo de nuevo más tarde; la práctica local sigue disponible."
+    if isinstance(exc, TimeoutError) or type(exc).__name__ == "APITimeoutError":
+        return "El tutor tardó demasiado en responder. Inténtalo de nuevo o continúa con la práctica local."
+    return "No se pudo conectar con el tutor. Comprueba tu conexión a internet e inténtalo de nuevo. La práctica local sigue disponible."
 
 
 def _llamar_openai(mensajes, temperatura: float = 0.3) -> str:
@@ -72,12 +132,12 @@ def _llamar_openai(mensajes, temperatura: float = 0.3) -> str:
 
 def comprobar_conexion() -> tuple[bool, str]:
     if not hay_api():
-        return False, "Falta OPENAI_API_KEY en .env o PowerShell. La app puede usarse en modo demo."
+        return False, "El tutor en línea todavía no está habilitado. Puedes usar la práctica local de fracciones."
     try:
-        _llamar_openai([{"role": "user", "content": "Responde solamente OK."}])
-        return True, "Conexión verificada: el modelo respondió correctamente."
+        _llamar_modelo([{"role": "user", "content": "Responde solamente OK."}])
+        return True, "Conexión verificada. El tutor en línea está disponible."
     except Exception as exc:
-        return False, f"No se pudo verificar OpenAI ({type(exc).__name__}). Revisa clave, saldo, modelo y conexión."
+        return False, _diagnostico_error(exc)
 
 
 def _respuesta_demo(modo: str, tema: str, pregunta: str, nivel: str) -> str:
@@ -93,12 +153,12 @@ def _respuesta_demo(modo: str, tema: str, pregunta: str, nivel: str) -> str:
                     "En 3/4, el 4 indica en cuántas partes se divide el todo y el 3 cuántas tomas. "
                     "Si una pizza se divide en 4 partes y comes 3, comiste 3/4. "
                     "Para sumar 1/2 + 1/4, convierte 1/2 en 2/4: el resultado es 3/4. "
-                    "¿Cuánto quedaría de esa pizza? Esta es una lección fija, no una respuesta de OpenAI.")
+                    "¿Cuánto quedaría de esa pizza? Esta es una lección fija, no una respuesta generada por IA.")
     if modo == "Quiz":
         return (
             f"(Modo demo) Quiz de {tema}:\n"
             "Sin conexión no hay un banco local para este tema. Prueba Matemática: fracciones "
-            "o configura OpenAI para generar un cuestionario personalizado."
+            "para practicar sin conexión."
         )
     if modo == "Guiar":
         return (
@@ -110,7 +170,7 @@ def _respuesta_demo(modo: str, tema: str, pregunta: str, nivel: str) -> str:
     return (
         f"(Modo demo) Explicación de '{pregunta}' en {tema}, nivel {nivel}: "
         "define el concepto, relaciónalo con un ejemplo cotidiano y verifica con una "
-        "pregunta. Configura OPENAI_API_KEY para respuestas generadas por IA."
+        "pregunta. Prueba el tema Matemática: fracciones para acceder a una lección local completa."
     )
 
 
@@ -122,9 +182,9 @@ def responder(modo: str, tema: str, pregunta: str, nivel: str = "Básico", histo
     if not hay_api():
         return _respuesta_demo(modo, tema, pregunta, nivel)
     try:
-        return _llamar_openai(mensajes)
+        return _llamar_modelo(mensajes)
     except Exception as exc:  # red caída, clave inválida, límite de gasto...
-        return (f"OpenAI no disponible ({type(exc).__name__}); revisa clave, saldo y conexión.\n\n"
+        return (f"{_diagnostico_error(exc)}\n\n"
                 + _respuesta_demo(modo, tema, pregunta, nivel))
 
 
@@ -145,7 +205,7 @@ def retroalimentacion(estudiante: dict) -> str:
             return "Vas aprobando. Refuerza los temas con menor nota y practica 20 min diarios."
         return "Tu rendimiento necesita atención. Agenda una tutoría y prioriza asistir a clases."
     try:
-        return _llamar_openai(
+        return _llamar_modelo(
             [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt_usuario}]
         )
     except Exception:

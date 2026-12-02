@@ -1,4 +1,6 @@
 [theme]
+# Paleta educativa: verde para acciones; azul, ámbar y rojo para estados.
+# Fuente de verdad de colores para la aplicación y la muestra visual.
 base = "light"
 primaryColor = "#064F46"
 backgroundColor = "#F8FAF8"
@@ -41,8 +43,10 @@ yellowBackgroundColor = "#FFF0CF"
 redColor = "#8F2335"
 redTextColor = "#8F2335"
 redBackgroundColor = "#FCE9ED"
+violetColor = "#49316D"
 violetTextColor = "#49316D"
 violetBackgroundColor = "#F0E9F9"
+grayColor = "#344D44"
 grayTextColor = "#344D44"
 grayBackgroundColor = "#EAF1ED"
 chartCategoricalColors = ["#064F46", "#183F80", "#8F2335", "#713D09", "#49316D"]
